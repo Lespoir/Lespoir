@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-labelledby="title desc">
-<title id="title">Monthly merged pull requests · Aug 01, 2026 – Dec 18, 2026</title>
-<desc id="desc">PRs authored by Lespoir, grouped by merge month in America/Bogota. Aug 01, 2026 – Dec 18, 2026. Asterisks mark partial months within this window. Updated Dec 18, 2026 11:49.</desc>
+<title id="title">Monthly merged pull requests · Aug 01, 2026 – Dec 19, 2026</title>
+<desc id="desc">PRs authored by Lespoir, grouped by merge month in America/Bogota. Aug 01, 2026 – Dec 19, 2026. Asterisks mark partial months within this window. Updated Dec 19, 2026 10:56.</desc>
 <rect x=".5" y=".5" width="759" height="299" rx="6" fill="#0d1117" stroke="#30363d"/>
 <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11" fill="#a5afbb">
-<text x="22" y="38" fill="#f0f6fc" font-size="15" font-weight="600">Monthly totals · Aug 01, 2026 – Dec 18, 2026</text>
+<text x="22" y="38" fill="#f0f6fc" font-size="15" font-weight="600">Monthly totals · Aug 01, 2026 – Dec 19, 2026</text>
 <path d="M48 218H730" stroke="#30363d" fill="none"/>
 <text x="39" y="222" text-anchor="end">0</text>
 <path d="M48 153H730" stroke="#30363d" fill="none"/>
@@ -16,15 +16,15 @@
 <rect x="214.80" y="192.26" width="72.00" height="25.74" rx="3" fill="#79b8ff" data-month="2026-09" data-count="396" data-partial="false"><title>September 2026: 396 merged PRs</title></rect>
 <text x="250.80" y="182.26" text-anchor="middle" fill="#f0f6fc" font-size="12" font-weight="600">396</text>
 <text x="250.80" y="239" text-anchor="middle">Sep</text>
-<rect x="350.00" y="185.76" width="72.00" height="32.24" rx="3" fill="#79b8ff" data-month="2026-10" data-count="496" data-partial="false"><title>October 2026: 496 merged PRs</title></rect>
-<text x="386.00" y="175.76" text-anchor="middle" fill="#f0f6fc" font-size="12" font-weight="600">496</text>
+<rect x="350.00" y="187.25" width="72.00" height="30.74" rx="3" fill="#79b8ff" data-month="2026-10" data-count="473" data-partial="false"><title>October 2026: 473 merged PRs</title></rect>
+<text x="386.00" y="177.25" text-anchor="middle" fill="#f0f6fc" font-size="12" font-weight="600">473</text>
 <text x="386.00" y="239" text-anchor="middle">Oct</text>
-<rect x="485.20" y="167.30" width="72.00" height="50.70" rx="3" fill="#79b8ff" data-month="2026-11" data-count="780" data-partial="false"><title>November 2026: 780 merged PRs</title></rect>
-<text x="521.20" y="157.30" text-anchor="middle" fill="#f0f6fc" font-size="12" font-weight="600">780</text>
+<rect x="485.20" y="167.95" width="72.00" height="50.05" rx="3" fill="#79b8ff" data-month="2026-11" data-count="770" data-partial="false"><title>November 2026: 770 merged PRs</title></rect>
+<text x="521.20" y="157.95" text-anchor="middle" fill="#f0f6fc" font-size="12" font-weight="600">770</text>
 <text x="521.20" y="239" text-anchor="middle">Nov</text>
-<rect x="620.40" y="150.27" width="72.00" height="67.73" rx="3" fill="#c4a7ff" data-month="2026-12" data-count="1042" data-partial="true"><title>December 2026: 1,042 merged PRs (Dec 01–Dec 18; partial month)</title></rect>
-<text x="656.40" y="140.27" text-anchor="middle" fill="#f0f6fc" font-size="12" font-weight="600">1,042</text>
+<rect x="620.40" y="148.12" width="72.00" height="69.88" rx="3" fill="#c4a7ff" data-month="2026-12" data-count="1075" data-partial="true"><title>December 2026: 1,075 merged PRs (Dec 01–Dec 19; partial month)</title></rect>
+<text x="656.40" y="138.12" text-anchor="middle" fill="#f0f6fc" font-size="12" font-weight="600">1,075</text>
 <text x="656.40" y="239" text-anchor="middle">Dec*</text>
 <text x="22" y="266">* Partial month within the displayed period.</text>
-<text x="22" y="286">Updated Dec 18, 2026 11:49 · Bogotá time</text>
+<text x="22" y="286">Updated Dec 19, 2026 10:56 · Bogotá time</text>
 </g></svg>
