@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="344" viewBox="0 0 760 344" role="img" aria-labelledby="title desc">
 <title id="title">Monthly merged pull requests by type · Aug 01, 2026 – Dec 23, 2026</title>
-<desc id="desc">PRs authored by Lespoir, grouped by merge month in America/Bogota and split into Features, Enhancements, and Bugfixes with counts and monthly shares. Aug 01, 2026 – Dec 23, 2026. Asterisks mark partial months within this window. Updated Dec 23, 2026 13:50.</desc>
+<desc id="desc">PRs authored by Lespoir, grouped by merge month in America/Bogota and split into Features, Enhancements, and Bugfixes with counts and monthly shares. Aug 01, 2026 – Dec 23, 2026. Asterisks mark partial months within this window. Updated Dec 23, 2026 13:52.</desc>
 <rect x=".5" y=".5" width="759" height="343" rx="6" fill="#0d1117" stroke="#30363d"/>
 <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11" fill="#a5afbb">
 <text x="22" y="34" fill="#f0f6fc" font-size="15" font-weight="600">Monthly PRs by type · Aug 01, 2026 – Dec 23, 2026</text>
@@ -66,11 +66,11 @@
 <rect x="650.15" y="169.16" width="30.51" height="78.84" rx="3" fill="#c4a7ff" data-month="2026-12" data-category="enhancement" data-count="432" data-pct="30" data-partial="true"><title>December 2026 · Enhancements: 432 merged PRs (30%) (Dec 01–Dec 23; partial month)</title></rect>
 <text x="665.40" y="153.16" text-anchor="middle" fill="#f0f6fc" stroke="#0d1117" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">432</text>
 <text x="665.40" y="164.16" text-anchor="middle" fill="#a5afbb" stroke="#0d1117" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">30%</text>
-<rect x="685.65" y="172.08" width="30.51" height="75.92" rx="3" fill="#f79d7e" data-month="2026-12" data-category="bugfix" data-count="416" data-pct="29" data-partial="true"><title>December 2026 · Bugfixes: 416 merged PRs (29%) (Dec 01–Dec 23; partial month)</title></rect>
-<text x="700.91" y="156.08" text-anchor="middle" fill="#f0f6fc" stroke="#0d1117" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">416</text>
-<text x="700.91" y="167.08" text-anchor="middle" fill="#a5afbb" stroke="#0d1117" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">29%</text>
+<rect x="685.65" y="171.90" width="30.51" height="76.10" rx="3" fill="#f79d7e" data-month="2026-12" data-category="bugfix" data-count="417" data-pct="29" data-partial="true"><title>December 2026 · Bugfixes: 417 merged PRs (29%) (Dec 01–Dec 23; partial month)</title></rect>
+<text x="700.91" y="155.90" text-anchor="middle" fill="#f0f6fc" stroke="#0d1117" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">417</text>
+<text x="700.91" y="166.90" text-anchor="middle" fill="#a5afbb" stroke="#0d1117" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">29%</text>
 <text x="665.40" y="268" text-anchor="middle" fill="#f0f6fc" font-size="11.5" font-weight="600">Dec*</text>
-<text x="665.40" y="283" text-anchor="middle" fill="#a5afbb" font-size="10">1,438 total</text>
+<text x="665.40" y="283" text-anchor="middle" fill="#a5afbb" font-size="10">1,439 total</text>
 <text x="22" y="310">* Partial month within the displayed period.</text>
-<text x="22" y="328">Updated Dec 23, 2026 13:50 · Bogotá time</text>
+<text x="22" y="328">Updated Dec 23, 2026 13:52 · Bogotá time</text>
 </g></svg>
