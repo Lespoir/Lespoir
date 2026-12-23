@@ -394,22 +394,22 @@ def render_svg(counts, updated, dark=False, monthly_categories=None):
     ceiling = nice_ceiling(maximum)
     period = f'{start.strftime("%b %d, %Y")} – {end.strftime("%b %d, %Y")}'
 
-    width, height = 760, 344
-    plot_left, plot_right = 48, 734
-    plot_top, plot_bottom = 102, 248
+    width, height = 760, 316
+    plot_left, plot_right = 38, 756
+    plot_top, plot_bottom = 86, 232
     plot_height = plot_bottom - plot_top
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
         f'<title id="title">Monthly merged pull requests by type · {period}</title>',
         f'<desc id="desc">PRs authored by Lespoir, grouped by merge month in America/Bogota and split into Features, Enhancements, and Bugfixes with counts and monthly shares. {period}. Asterisks mark partial months within this window. Updated {escape(updated)}.</desc>',
-        f'<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="6" fill="{bg}" stroke="{border}"/>',
+        f'<rect width="{width}" height="{height}" fill="{bg}"/>',
         f'<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11" fill="{soft}">',
-        f'<text x="22" y="34" fill="{ink}" font-size="15" font-weight="600">Monthly PRs by type · {period}</text>',
+        f'<text x="0" y="18" fill="{ink}" font-size="15" font-weight="600">Monthly PRs by type · {period}</text>',
     ]
 
-    legend_x = 22
-    legend_y = 58
+    legend_x = 0
+    legend_y = 42
     legend_widths = {'feature': 52, 'enhancement': 82, 'bugfix': 50}
     for key, label in SERIES:
         parts.append(f'<rect x="{legend_x}" y="{legend_y - 9}" width="10" height="10" rx="2" fill="{colors[key]}"/>')
@@ -468,12 +468,12 @@ def render_svg(counts, updated, dark=False, monthly_categories=None):
                 f'font-size="{pct_font:g}" font-weight="500">{share}%</text>'
             )
 
-        parts.append(f'<text x="{group_center:.2f}" y="268" text-anchor="middle" fill="{ink}" font-size="11.5" font-weight="600">{month_name}</text>')
-        parts.append(f'<text x="{group_center:.2f}" y="283" text-anchor="middle" fill="{soft}" font-size="10">{month_total:,} total</text>')
+        parts.append(f'<text x="{group_center:.2f}" y="252" text-anchor="middle" fill="{ink}" font-size="11.5" font-weight="600">{month_name}</text>')
+        parts.append(f'<text x="{group_center:.2f}" y="267" text-anchor="middle" fill="{soft}" font-size="10">{month_total:,} total</text>')
 
     parts.extend([
-        '<text x="22" y="310">* Partial month within the displayed period.</text>',
-        f'<text x="22" y="328">Updated {escape(updated)} · Bogotá time</text>',
+        '<text x="0" y="292">* Partial month within the displayed period.</text>',
+        f'<text x="0" y="310">Updated {escape(updated)} · Bogotá time</text>',
         '</g></svg>',
     ])
     return '\n'.join(parts) + '\n'

@@ -211,10 +211,12 @@ class ChartTests(unittest.TestCase):
                 ym = bar.get('data-month')
                 cat = bar.get('data-category')
                 by_month.setdefault(ym, {})[cat] = int(bar.get('data-count'))
-                self.assertLessEqual(float(bar.get('x')) + float(bar.get('width')), 734)
-                self.assertGreaterEqual(float(bar.get('y')), 102)
+                self.assertLessEqual(float(bar.get('x')) + float(bar.get('width')), 756)
+                self.assertGreaterEqual(float(bar.get('y')), 86)
                 self.assertGreaterEqual(float(bar.get('height')), 0)
             self.assertEqual(by_month, monthly_categories)
+            bg_rect = root.find('{http://www.w3.org/2000/svg}rect')
+            self.assertIsNone(bg_rect.get('stroke'))
             for ym in monthly_categories:
                 pcts = [int(bar.get('data-pct')) for bar in bars if bar.get('data-month') == ym]
                 self.assertEqual(sum(pcts), 100)

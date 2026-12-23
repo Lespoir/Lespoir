@@ -1,76 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="344" viewBox="0 0 760 344" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="316" viewBox="0 0 760 316" role="img" aria-labelledby="title desc">
 <title id="title">Monthly merged pull requests by type · Aug 01, 2026 – Dec 23, 2026</title>
 <desc id="desc">PRs authored by Lespoir, grouped by merge month in America/Bogota and split into Features, Enhancements, and Bugfixes with counts and monthly shares. Aug 01, 2026 – Dec 23, 2026. Asterisks mark partial months within this window. Updated Dec 23, 2026 13:52.</desc>
-<rect x=".5" y=".5" width="759" height="343" rx="6" fill="#ffffff" stroke="#d8dee4"/>
+<rect width="760" height="316" fill="#ffffff"/>
 <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11" fill="#59636e">
-<text x="22" y="34" fill="#1f2328" font-size="15" font-weight="600">Monthly PRs by type · Aug 01, 2026 – Dec 23, 2026</text>
-<rect x="22" y="49" width="10" height="10" rx="2" fill="#376fba"/>
-<text x="37" y="58" fill="#1f2328" font-size="11" font-weight="500">Features</text>
-<rect x="107" y="49" width="10" height="10" rx="2" fill="#7759b6"/>
-<text x="122" y="58" fill="#1f2328" font-size="11" font-weight="500">Enhancements</text>
-<rect x="222" y="49" width="10" height="10" rx="2" fill="#cf5c36"/>
-<text x="237" y="58" fill="#1f2328" font-size="11" font-weight="500">Bugfixes</text>
-<path d="M48 248H734" stroke="#d8dee4" fill="none"/>
-<text x="39" y="252" text-anchor="end">0</text>
-<path d="M48 175H734" stroke="#d8dee4" fill="none"/>
-<text x="39" y="179" text-anchor="end">400</text>
-<path d="M48 102H734" stroke="#d8dee4" fill="none"/>
-<text x="39" y="106" text-anchor="end">800</text>
-<rect x="65.84" y="225.92" width="30.51" height="22.08" rx="3" fill="#376fba" data-month="2026-08" data-category="feature" data-count="121" data-pct="41" data-partial="false"><title>August 2026 · Features: 121 merged PRs (41%)</title></rect>
-<text x="81.09" y="209.92" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">121</text>
-<text x="81.09" y="220.92" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">41%</text>
-<rect x="101.35" y="233.03" width="30.51" height="14.96" rx="3" fill="#7759b6" data-month="2026-08" data-category="enhancement" data-count="82" data-pct="27" data-partial="false"><title>August 2026 · Enhancements: 82 merged PRs (27%)</title></rect>
-<text x="116.60" y="217.03" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">82</text>
-<text x="116.60" y="228.03" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">27%</text>
-<rect x="136.85" y="230.48" width="30.51" height="17.52" rx="3" fill="#cf5c36" data-month="2026-08" data-category="bugfix" data-count="96" data-pct="32" data-partial="false"><title>August 2026 · Bugfixes: 96 merged PRs (32%)</title></rect>
-<text x="152.11" y="214.48" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">96</text>
-<text x="152.11" y="225.48" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">32%</text>
-<text x="116.60" y="268" text-anchor="middle" fill="#1f2328" font-size="11.5" font-weight="600">Aug</text>
-<text x="116.60" y="283" text-anchor="middle" fill="#59636e" font-size="10">299 total</text>
-<rect x="203.04" y="220.44" width="30.51" height="27.56" rx="3" fill="#376fba" data-month="2026-09" data-category="feature" data-count="151" data-pct="38" data-partial="false"><title>September 2026 · Features: 151 merged PRs (38%)</title></rect>
-<text x="218.29" y="204.44" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">151</text>
-<text x="218.29" y="215.44" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">38%</text>
-<rect x="238.55" y="232.31" width="30.51" height="15.70" rx="3" fill="#7759b6" data-month="2026-09" data-category="enhancement" data-count="86" data-pct="22" data-partial="false"><title>September 2026 · Enhancements: 86 merged PRs (22%)</title></rect>
-<text x="253.80" y="216.31" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">86</text>
-<text x="253.80" y="227.31" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">22%</text>
-<rect x="274.05" y="218.98" width="30.51" height="29.02" rx="3" fill="#cf5c36" data-month="2026-09" data-category="bugfix" data-count="159" data-pct="40" data-partial="false"><title>September 2026 · Bugfixes: 159 merged PRs (40%)</title></rect>
-<text x="289.31" y="202.98" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">159</text>
-<text x="289.31" y="213.98" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">40%</text>
-<text x="253.80" y="268" text-anchor="middle" fill="#1f2328" font-size="11.5" font-weight="600">Sep</text>
-<text x="253.80" y="283" text-anchor="middle" fill="#59636e" font-size="10">396 total</text>
-<rect x="340.24" y="218.07" width="30.51" height="29.93" rx="3" fill="#376fba" data-month="2026-10" data-category="feature" data-count="164" data-pct="35" data-partial="false"><title>October 2026 · Features: 164 merged PRs (35%)</title></rect>
-<text x="355.49" y="202.07" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">164</text>
-<text x="355.49" y="213.07" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">35%</text>
-<rect x="375.75" y="214.60" width="30.51" height="33.40" rx="3" fill="#7759b6" data-month="2026-10" data-category="enhancement" data-count="183" data-pct="39" data-partial="false"><title>October 2026 · Enhancements: 183 merged PRs (39%)</title></rect>
-<text x="391.00" y="198.60" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">183</text>
-<text x="391.00" y="209.60" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">39%</text>
-<rect x="411.25" y="225.00" width="30.51" height="23.00" rx="3" fill="#cf5c36" data-month="2026-10" data-category="bugfix" data-count="126" data-pct="26" data-partial="false"><title>October 2026 · Bugfixes: 126 merged PRs (26%)</title></rect>
-<text x="426.51" y="209.00" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">126</text>
-<text x="426.51" y="220.00" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">26%</text>
-<text x="391.00" y="268" text-anchor="middle" fill="#1f2328" font-size="11.5" font-weight="600">Oct</text>
-<text x="391.00" y="283" text-anchor="middle" fill="#59636e" font-size="10">473 total</text>
-<rect x="477.44" y="185.95" width="30.51" height="62.05" rx="3" fill="#376fba" data-month="2026-11" data-category="feature" data-count="340" data-pct="44" data-partial="false"><title>November 2026 · Features: 340 merged PRs (44%)</title></rect>
-<text x="492.69" y="169.95" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">340</text>
-<text x="492.69" y="180.95" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">44%</text>
-<rect x="512.95" y="206.39" width="30.51" height="41.61" rx="3" fill="#7759b6" data-month="2026-11" data-category="enhancement" data-count="228" data-pct="30" data-partial="false"><title>November 2026 · Enhancements: 228 merged PRs (30%)</title></rect>
-<text x="528.20" y="190.39" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">228</text>
-<text x="528.20" y="201.39" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">30%</text>
-<rect x="548.45" y="211.13" width="30.51" height="36.87" rx="3" fill="#cf5c36" data-month="2026-11" data-category="bugfix" data-count="202" data-pct="26" data-partial="false"><title>November 2026 · Bugfixes: 202 merged PRs (26%)</title></rect>
-<text x="563.71" y="195.13" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">202</text>
-<text x="563.71" y="206.13" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">26%</text>
-<text x="528.20" y="268" text-anchor="middle" fill="#1f2328" font-size="11.5" font-weight="600">Nov</text>
-<text x="528.20" y="283" text-anchor="middle" fill="#59636e" font-size="10">770 total</text>
-<rect x="614.64" y="140.32" width="30.51" height="107.68" rx="3" fill="#376fba" data-month="2026-12" data-category="feature" data-count="590" data-pct="41" data-partial="true"><title>December 2026 · Features: 590 merged PRs (41%) (Dec 01–Dec 23; partial month)</title></rect>
-<text x="629.89" y="124.32" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">590</text>
-<text x="629.89" y="135.32" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">41%</text>
-<rect x="650.15" y="169.16" width="30.51" height="78.84" rx="3" fill="#7759b6" data-month="2026-12" data-category="enhancement" data-count="432" data-pct="30" data-partial="true"><title>December 2026 · Enhancements: 432 merged PRs (30%) (Dec 01–Dec 23; partial month)</title></rect>
-<text x="665.40" y="153.16" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">432</text>
-<text x="665.40" y="164.16" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">30%</text>
-<rect x="685.65" y="171.90" width="30.51" height="76.10" rx="3" fill="#cf5c36" data-month="2026-12" data-category="bugfix" data-count="417" data-pct="29" data-partial="true"><title>December 2026 · Bugfixes: 417 merged PRs (29%) (Dec 01–Dec 23; partial month)</title></rect>
-<text x="700.91" y="155.90" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">417</text>
-<text x="700.91" y="166.90" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">29%</text>
-<text x="665.40" y="268" text-anchor="middle" fill="#1f2328" font-size="11.5" font-weight="600">Dec*</text>
-<text x="665.40" y="283" text-anchor="middle" fill="#59636e" font-size="10">1,439 total</text>
-<text x="22" y="310">* Partial month within the displayed period.</text>
-<text x="22" y="328">Updated Dec 23, 2026 13:52 · Bogotá time</text>
+<text x="0" y="18" fill="#1f2328" font-size="15" font-weight="600">Monthly PRs by type · Aug 01, 2026 – Dec 23, 2026</text>
+<rect x="0" y="33" width="10" height="10" rx="2" fill="#376fba"/>
+<text x="15" y="42" fill="#1f2328" font-size="11" font-weight="500">Features</text>
+<rect x="85" y="33" width="10" height="10" rx="2" fill="#7759b6"/>
+<text x="100" y="42" fill="#1f2328" font-size="11" font-weight="500">Enhancements</text>
+<rect x="200" y="33" width="10" height="10" rx="2" fill="#cf5c36"/>
+<text x="215" y="42" fill="#1f2328" font-size="11" font-weight="500">Bugfixes</text>
+<path d="M38 232H756" stroke="#d8dee4" fill="none"/>
+<text x="29" y="236" text-anchor="end">0</text>
+<path d="M38 159H756" stroke="#d8dee4" fill="none"/>
+<text x="29" y="163" text-anchor="end">400</text>
+<path d="M38 86H756" stroke="#d8dee4" fill="none"/>
+<text x="29" y="90" text-anchor="end">800</text>
+<rect x="56.80" y="209.92" width="32.00" height="22.08" rx="3" fill="#376fba" data-month="2026-08" data-category="feature" data-count="121" data-pct="41" data-partial="false"><title>August 2026 · Features: 121 merged PRs (41%)</title></rect>
+<text x="72.80" y="193.92" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">121</text>
+<text x="72.80" y="204.92" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">41%</text>
+<rect x="93.80" y="217.03" width="32.00" height="14.96" rx="3" fill="#7759b6" data-month="2026-08" data-category="enhancement" data-count="82" data-pct="27" data-partial="false"><title>August 2026 · Enhancements: 82 merged PRs (27%)</title></rect>
+<text x="109.80" y="201.03" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">82</text>
+<text x="109.80" y="212.03" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">27%</text>
+<rect x="130.80" y="214.48" width="32.00" height="17.52" rx="3" fill="#cf5c36" data-month="2026-08" data-category="bugfix" data-count="96" data-pct="32" data-partial="false"><title>August 2026 · Bugfixes: 96 merged PRs (32%)</title></rect>
+<text x="146.80" y="198.48" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">96</text>
+<text x="146.80" y="209.48" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">32%</text>
+<text x="109.80" y="252" text-anchor="middle" fill="#1f2328" font-size="11.5" font-weight="600">Aug</text>
+<text x="109.80" y="267" text-anchor="middle" fill="#59636e" font-size="10">299 total</text>
+<rect x="200.40" y="204.44" width="32.00" height="27.56" rx="3" fill="#376fba" data-month="2026-09" data-category="feature" data-count="151" data-pct="38" data-partial="false"><title>September 2026 · Features: 151 merged PRs (38%)</title></rect>
+<text x="216.40" y="188.44" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">151</text>
+<text x="216.40" y="199.44" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">38%</text>
+<rect x="237.40" y="216.31" width="32.00" height="15.70" rx="3" fill="#7759b6" data-month="2026-09" data-category="enhancement" data-count="86" data-pct="22" data-partial="false"><title>September 2026 · Enhancements: 86 merged PRs (22%)</title></rect>
+<text x="253.40" y="200.31" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">86</text>
+<text x="253.40" y="211.31" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">22%</text>
+<rect x="274.40" y="202.98" width="32.00" height="29.02" rx="3" fill="#cf5c36" data-month="2026-09" data-category="bugfix" data-count="159" data-pct="40" data-partial="false"><title>September 2026 · Bugfixes: 159 merged PRs (40%)</title></rect>
+<text x="290.40" y="186.98" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">159</text>
+<text x="290.40" y="197.98" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">40%</text>
+<text x="253.40" y="252" text-anchor="middle" fill="#1f2328" font-size="11.5" font-weight="600">Sep</text>
+<text x="253.40" y="267" text-anchor="middle" fill="#59636e" font-size="10">396 total</text>
+<rect x="344.00" y="202.07" width="32.00" height="29.93" rx="3" fill="#376fba" data-month="2026-10" data-category="feature" data-count="164" data-pct="35" data-partial="false"><title>October 2026 · Features: 164 merged PRs (35%)</title></rect>
+<text x="360.00" y="186.07" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">164</text>
+<text x="360.00" y="197.07" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">35%</text>
+<rect x="381.00" y="198.60" width="32.00" height="33.40" rx="3" fill="#7759b6" data-month="2026-10" data-category="enhancement" data-count="183" data-pct="39" data-partial="false"><title>October 2026 · Enhancements: 183 merged PRs (39%)</title></rect>
+<text x="397.00" y="182.60" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">183</text>
+<text x="397.00" y="193.60" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">39%</text>
+<rect x="418.00" y="209.00" width="32.00" height="23.00" rx="3" fill="#cf5c36" data-month="2026-10" data-category="bugfix" data-count="126" data-pct="26" data-partial="false"><title>October 2026 · Bugfixes: 126 merged PRs (26%)</title></rect>
+<text x="434.00" y="193.00" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">126</text>
+<text x="434.00" y="204.00" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">26%</text>
+<text x="397.00" y="252" text-anchor="middle" fill="#1f2328" font-size="11.5" font-weight="600">Oct</text>
+<text x="397.00" y="267" text-anchor="middle" fill="#59636e" font-size="10">473 total</text>
+<rect x="487.60" y="169.95" width="32.00" height="62.05" rx="3" fill="#376fba" data-month="2026-11" data-category="feature" data-count="340" data-pct="44" data-partial="false"><title>November 2026 · Features: 340 merged PRs (44%)</title></rect>
+<text x="503.60" y="153.95" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">340</text>
+<text x="503.60" y="164.95" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">44%</text>
+<rect x="524.60" y="190.39" width="32.00" height="41.61" rx="3" fill="#7759b6" data-month="2026-11" data-category="enhancement" data-count="228" data-pct="30" data-partial="false"><title>November 2026 · Enhancements: 228 merged PRs (30%)</title></rect>
+<text x="540.60" y="174.39" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">228</text>
+<text x="540.60" y="185.39" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">30%</text>
+<rect x="561.60" y="195.13" width="32.00" height="36.87" rx="3" fill="#cf5c36" data-month="2026-11" data-category="bugfix" data-count="202" data-pct="26" data-partial="false"><title>November 2026 · Bugfixes: 202 merged PRs (26%)</title></rect>
+<text x="577.60" y="179.13" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">202</text>
+<text x="577.60" y="190.13" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">26%</text>
+<text x="540.60" y="252" text-anchor="middle" fill="#1f2328" font-size="11.5" font-weight="600">Nov</text>
+<text x="540.60" y="267" text-anchor="middle" fill="#59636e" font-size="10">770 total</text>
+<rect x="631.20" y="124.32" width="32.00" height="107.68" rx="3" fill="#376fba" data-month="2026-12" data-category="feature" data-count="590" data-pct="41" data-partial="true"><title>December 2026 · Features: 590 merged PRs (41%) (Dec 01–Dec 23; partial month)</title></rect>
+<text x="647.20" y="108.32" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">590</text>
+<text x="647.20" y="119.32" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">41%</text>
+<rect x="668.20" y="153.16" width="32.00" height="78.84" rx="3" fill="#7759b6" data-month="2026-12" data-category="enhancement" data-count="432" data-pct="30" data-partial="true"><title>December 2026 · Enhancements: 432 merged PRs (30%) (Dec 01–Dec 23; partial month)</title></rect>
+<text x="684.20" y="137.16" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">432</text>
+<text x="684.20" y="148.16" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">30%</text>
+<rect x="705.20" y="155.90" width="32.00" height="76.10" rx="3" fill="#cf5c36" data-month="2026-12" data-category="bugfix" data-count="417" data-pct="29" data-partial="true"><title>December 2026 · Bugfixes: 417 merged PRs (29%) (Dec 01–Dec 23; partial month)</title></rect>
+<text x="721.20" y="139.90" text-anchor="middle" fill="#1f2328" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11" font-weight="600">417</text>
+<text x="721.20" y="150.90" text-anchor="middle" fill="#59636e" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="9.5" font-weight="500">29%</text>
+<text x="684.20" y="252" text-anchor="middle" fill="#1f2328" font-size="11.5" font-weight="600">Dec*</text>
+<text x="684.20" y="267" text-anchor="middle" fill="#59636e" font-size="10">1,439 total</text>
+<text x="0" y="292">* Partial month within the displayed period.</text>
+<text x="0" y="310">Updated Dec 23, 2026 13:52 · Bogotá time</text>
 </g></svg>
