@@ -1,6 +1,6 @@
 {
   "timezone": "America/Bogota",
-  "updated": "2026-12-23T12:56:50-05:00",
+  "updated": "2026-12-23T13:50:04-05:00",
   "counts": {
     "2025-12-24": 0,
     "2025-12-25": 0,
@@ -366,6 +366,150 @@
     "2026-12-20": 49,
     "2026-12-21": 119,
     "2026-12-22": 115,
-    "2026-12-23": 38
+    "2026-12-23": 54
+  },
+  "daily_categories": {
+    "2026-12-01": {
+      "feature": 27,
+      "enhancement": 5,
+      "bugfix": 10
+    },
+    "2026-12-02": {
+      "feature": 21,
+      "enhancement": 24,
+      "bugfix": 20
+    },
+    "2026-12-03": {
+      "feature": 18,
+      "enhancement": 14,
+      "bugfix": 23
+    },
+    "2026-12-04": {
+      "feature": 33,
+      "enhancement": 13,
+      "bugfix": 16
+    },
+    "2026-12-05": {
+      "feature": 25,
+      "enhancement": 18,
+      "bugfix": 15
+    },
+    "2026-12-06": {
+      "feature": 23,
+      "enhancement": 17,
+      "bugfix": 8
+    },
+    "2026-12-07": {
+      "feature": 23,
+      "enhancement": 14,
+      "bugfix": 15
+    },
+    "2026-12-08": {
+      "feature": 36,
+      "enhancement": 25,
+      "bugfix": 21
+    },
+    "2026-12-09": {
+      "feature": 37,
+      "enhancement": 27,
+      "bugfix": 13
+    },
+    "2026-12-10": {
+      "feature": 19,
+      "enhancement": 2,
+      "bugfix": 8
+    },
+    "2026-12-11": {
+      "feature": 38,
+      "enhancement": 9,
+      "bugfix": 12
+    },
+    "2026-12-12": {
+      "feature": 11,
+      "enhancement": 7,
+      "bugfix": 12
+    },
+    "2026-12-13": {
+      "feature": 5,
+      "enhancement": 4,
+      "bugfix": 4
+    },
+    "2026-12-14": {
+      "feature": 38,
+      "enhancement": 15,
+      "bugfix": 9
+    },
+    "2026-12-15": {
+      "feature": 40,
+      "enhancement": 15,
+      "bugfix": 19
+    },
+    "2026-12-16": {
+      "feature": 41,
+      "enhancement": 35,
+      "bugfix": 29
+    },
+    "2026-12-17": {
+      "feature": 16,
+      "enhancement": 54,
+      "bugfix": 47
+    },
+    "2026-12-18": {
+      "feature": 14,
+      "enhancement": 14,
+      "bugfix": 8
+    },
+    "2026-12-19": {
+      "feature": 15,
+      "enhancement": 10,
+      "bugfix": 10
+    },
+    "2026-12-20": {
+      "feature": 20,
+      "enhancement": 15,
+      "bugfix": 14
+    },
+    "2026-12-21": {
+      "feature": 53,
+      "enhancement": 35,
+      "bugfix": 31
+    },
+    "2026-12-22": {
+      "feature": 25,
+      "enhancement": 35,
+      "bugfix": 55
+    },
+    "2026-12-23": {
+      "feature": 12,
+      "enhancement": 25,
+      "bugfix": 17
+    }
+  },
+  "monthly_categories": {
+    "2026-08": {
+      "feature": 121,
+      "enhancement": 82,
+      "bugfix": 96
+    },
+    "2026-09": {
+      "feature": 151,
+      "enhancement": 86,
+      "bugfix": 159
+    },
+    "2026-10": {
+      "feature": 164,
+      "enhancement": 183,
+      "bugfix": 126
+    },
+    "2026-11": {
+      "feature": 340,
+      "enhancement": 228,
+      "bugfix": 202
+    },
+    "2026-12": {
+      "feature": 590,
+      "enhancement": 432,
+      "bugfix": 416
+    }
   }
 }
