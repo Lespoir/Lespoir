@@ -30,8 +30,8 @@ SERIES = [
 ]
 
 CATEGORY_COLORS = {
-    'light': {'feature': '#376fba', 'enhancement': '#7759b6', 'bugfix': '#cf5c36'},
-    'dark': {'feature': '#79b8ff', 'enhancement': '#c4a7ff', 'bugfix': '#f79d7e'},
+    'light': {'feature': '#2a78d6', 'enhancement': '#6250d6', 'bugfix': '#eb6834'},
+    'dark': {'feature': '#3987e5', 'enhancement': '#9085e9', 'bugfix': '#d95926'},
 }
 
 # Closed months (Aug–Nov 2026) were classified once with AI for ~661 unprefixed titles
@@ -306,14 +306,38 @@ def replace_readme_chart(readme, chart):
     return readme.split(start)[0] + start + '\n' + chart + '\n' + end + readme.split(end)[1]
 
 
-def nice_ceiling(maximum):
-    if maximum <= 0:
-        return 10
-    # Leave extra headroom for stacked count + percentage labels above the tallest bar.
-    target = maximum * 1.24
-    magnitude = 10 ** max(0, len(str(int(target))) - 1)
-    step = magnitude / 2 if target / magnitude <= 2.5 else magnitude
-    return max(2, int(ceil(target / step) * step))
+def scale_for(maximum):
+    """Compute a clean ceiling and up to 4 grid intervals, matching Admin Portal ScrubBarChart."""
+    safe = maximum if maximum > 0 else 1
+    if safe <= 4:
+        top = max(1, int(ceil(safe)))
+        return top, list(range(top + 1))
+    magnitude = 10 ** int(len(str(int(safe / 4))) - 1) if safe >= 4 else 1
+    for factor in (1, 2, 3, 5, 10):
+        step = factor * magnitude
+        rows = ceil(safe / step)
+        if rows <= 4:
+            top = rows * step
+            return top, [row * step for row in range(rows + 1)]
+    return int(ceil(safe)), [0, int(ceil(safe))]
+
+
+def bar_path(x, w, h, base, rounded_top=True, radius=4.0):
+    """SVG path for a bar segment with optional top-only rounded corners (ScrubBarChart geometry)."""
+    if w <= 0 or h <= 0.01:
+        return f'M{x:.2f} {base:.2f}H{x + max(w, 0):.2f}Z'
+    r = min(radius, w / 2, h) if rounded_top else 0.0
+    top = base - h
+    if r <= 0.01:
+        return f'M{x:.2f} {base:.2f}V{top:.2f}H{x + w:.2f}V{base:.2f}Z'
+    return (
+        f'M{x:.2f} {base:.2f}'
+        f'V{top + r:.2f}'
+        f'A{r:.2f} {r:.2f} 0 0 1 {x + r:.2f} {top:.2f}'
+        f'H{x + w - r:.2f}'
+        f'A{r:.2f} {r:.2f} 0 0 1 {x + w:.2f} {top + r:.2f}'
+        f'V{base:.2f}Z'
+    )
 
 
 def pct_labels(values):
@@ -384,96 +408,168 @@ def render_svg(counts, updated, dark=False, monthly_categories=None):
             'bugfix': bucket['bugfix'],
         })
 
-    ink, soft, border, bg = (
-        ('#f0f6fc', '#a5afbb', '#30363d', '#0d1117') if dark else
-        ('#1f2328', '#59636e', '#d8dee4', '#ffffff')
+    ink, soft, grid, baseline, bg, stripe_fill, stripe_line = (
+        ('#f0f6fc', '#9198a1', '#21262d', '#3d444d', '#0d1117', '#21262d', '#30363d') if dark else
+        ('#1f2328', '#59636e', '#eaeef2', '#afb8c1', '#ffffff', '#f6f8fa', '#d0d7de')
     )
     colors = CATEGORY_COLORS['dark' if dark else 'light']
 
-    maximum = max(max(row['feature'], row['enhancement'], row['bugfix']) for row in rows)
-    ceiling = nice_ceiling(maximum)
+    totals = [row['feature'] + row['enhancement'] + row['bugfix'] for row in rows]
+    grand_counts = {
+        key: sum(row[key] for row in rows)
+        for key, _ in SERIES
+    }
+    grand_total = sum(totals)
+    grand_shares = pct_labels([grand_counts[key] for key, _ in SERIES])
+    average = grand_total / len(rows) if rows else 0
+
+    max_total = max(totals) if totals else 0
+    ceiling, ticks = scale_for(max_total * 1.15 if max_total > 0 else 10)
     period = f'{start.strftime("%b %d, %Y")} – {end.strftime("%b %d, %Y")}'
 
-    width, height = 760, 316
-    plot_left, plot_right = 38, 756
-    plot_top, plot_bottom = 86, 232
+    width, height = 760, 344
+    plot_left, plot_right = 0, 692
+    plot_top, plot_bottom = 68, 240
     plot_height = plot_bottom - plot_top
+    gutter_x = plot_right + 10
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
         f'<title id="title">Monthly merged pull requests by type · {period}</title>',
-        f'<desc id="desc">PRs authored by Lespoir, grouped by merge month in America/Bogota and split into Features, Enhancements, and Bugfixes with counts and monthly shares. {period}. Asterisks mark partial months within this window. Updated {escape(updated)}.</desc>',
+        f'<desc id="desc">PRs authored by Lespoir, stacked by merge month in America/Bogota across Features, Enhancements, and Bugfixes with counts and monthly shares. {period}. Hatched column marks a partial month. Updated {escape(updated)}.</desc>',
+        '<defs>',
+        '<pattern id="partial-col-stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">',
+        f'<rect width="6" height="6" fill="{stripe_fill}" fill-opacity="0.45"/>',
+        f'<line x1="0" y1="0" x2="0" y2="6" stroke="{stripe_line}" stroke-opacity="0.6" stroke-width="1"/>',
+        '</pattern>',
+        '</defs>',
         f'<rect width="{width}" height="{height}" fill="{bg}"/>',
         f'<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11" fill="{soft}">',
-        f'<text x="0" y="18" fill="{ink}" font-size="15" font-weight="600">Monthly PRs by type · {period}</text>',
+        f'<text x="0" y="14" fill="{soft}" font-size="11.5" font-weight="500">Monthly merged PRs · {period}</text>',
+        f'<text x="0" y="44" fill="{ink}" font-size="25" font-weight="600" letter-spacing="-0.02em">{grand_total:,}<tspan dx="7" fill="{soft}" font-size="13" font-weight="400" letter-spacing="0">merged PRs</tspan></text>',
     ]
-
-    legend_x = 0
-    legend_y = 42
-    legend_widths = {'feature': 52, 'enhancement': 82, 'bugfix': 50}
-    for key, label in SERIES:
-        parts.append(f'<rect x="{legend_x}" y="{legend_y - 9}" width="10" height="10" rx="2" fill="{colors[key]}"/>')
-        parts.append(f'<text x="{legend_x + 15}" y="{legend_y}" fill="{ink}" font-size="11" font-weight="500">{label}</text>')
-        legend_x += 15 + legend_widths[key] + 18
-
-    for value in (0, ceiling / 2, ceiling):
-        y = plot_bottom - (value / ceiling) * plot_height
-        parts.extend([
-            f'<path d="M{plot_left} {y:g}H{plot_right}" stroke="{border}" fill="none"/>',
-            f'<text x="{plot_left - 9}" y="{y + 4:g}" text-anchor="end">{value:,.0f}</text>',
-        ])
 
     n_months = len(rows)
     step = (plot_right - plot_left) / n_months
-    group_width = min(106, step * 0.74)
-    bar_gap = max(2.0, min(5.0, group_width * 0.055))
-    bar_width = (group_width - 2 * bar_gap) / 3
-    value_font = 11 if n_months <= 6 else (9.5 if n_months <= 8 else 8.5)
-    pct_font = 9.5 if n_months <= 6 else (8.5 if n_months <= 8 else 7.5)
+
+    # Partial month subtle hatched background column (ScrubBarChart style)
+    for index, row in enumerate(rows):
+        month = row['month']
+        last_day = month.replace(day=monthrange(month.year, month.month)[1])
+        partial = month < start or last_day > end
+        if partial:
+            col_left = plot_left + index * step
+            parts.append(
+                f'<rect x="{col_left:.2f}" y="{plot_top}" width="{step:.2f}" height="{plot_height}" '
+                f'fill="url(#partial-col-stripe)" data-partial-column="{month:%Y-%m}"/>'
+            )
+
+    mean_y = plot_bottom - (average / ceiling) * plot_height if ceiling > 0 else plot_bottom
+
+    # Horizontal gridlines + right-side Y-axis gutter (skip tick overlapping avg label)
+    for value in ticks:
+        y = plot_bottom - (value / ceiling) * plot_height
+        if value > 0:
+            parts.append(f'<line x1="{plot_left}" y1="{y:.2f}" x2="{plot_right}" y2="{y:.2f}" stroke="{grid}" stroke-width="1" shape-rendering="crispEdges"/>')
+        if average > 0 and abs(y - mean_y) < 13:
+            continue
+        parts.append(f'<text x="{gutter_x}" y="{y + 3.5:.2f}" text-anchor="start" fill="{soft}" font-size="11">{value:,.0f}</text>')
+
+    # Dashed average line + bold right-gutter label
+    if average > 0:
+        parts.append(
+            f'<line x1="{plot_left}" y1="{mean_y:.2f}" x2="{plot_right}" y2="{mean_y:.2f}" '
+            f'stroke="{soft}" stroke-width="1" stroke-dasharray="3 3" shape-rendering="crispEdges"/>'
+        )
+        parts.append(
+            f'<text x="{gutter_x}" y="{mean_y + 3.5:.2f}" text-anchor="start" fill="{ink}" font-size="11" font-weight="600">avg {round(average):,}</text>'
+        )
+
+    bar_width = min(46.0, step * 0.44)
+    pct_font = 10.5 if n_months <= 6 else (9.5 if n_months <= 8 else 8.5)
 
     for index, row in enumerate(rows):
         month = row['month']
         last_day = month.replace(day=monthrange(month.year, month.month)[1])
         partial = month < start or last_day > end
         month_name = month.strftime('%b') + ('*' if partial else '')
-        month_total = row['feature'] + row['enhancement'] + row['bugfix']
+        month_total = totals[index]
         shares = pct_labels([row['feature'], row['enhancement'], row['bugfix']])
 
-        group_center = plot_left + (index + 0.5) * step
-        group_left = group_center - group_width / 2
+        cx = plot_left + (index + 0.5) * step
+        left = cx - bar_width / 2
+        full_h = (month_total / ceiling) * plot_height if ceiling > 0 else 0.0
 
-        for series_index, (key, label) in enumerate(SERIES):
+        non_zero = [(key, label, row[key], shares[i]) for i, (key, label) in enumerate(SERIES) if row[key] > 0]
+        seg_gap = min(2.0, (full_h * 0.18) / (len(non_zero) - 1)) if len(non_zero) > 1 else 0.0
+        available_h = max(0.0, full_h - seg_gap * max(0, len(non_zero) - 1))
+
+        below = 0.0
+        non_zero_idx = 0
+        for s_idx, (key, label) in enumerate(SERIES):
             count = row[key]
-            share = shares[series_index]
-            x = group_left + series_index * (bar_width + bar_gap)
-            bar_h = (count / ceiling) * plot_height if ceiling > 0 else 0
-            y = plot_bottom - bar_h
+            share = shares[s_idx]
             title = f'{month.strftime("%B %Y")} · {label}: {count:,} merged PRs ({share}%)'
             if partial:
                 title += f' ({max(start, month):%b %d}–{min(end, last_day):%b %d}; partial month)'
-            cx = x + bar_width / 2
+            if count > 0 and month_total > 0:
+                seg_h = available_h * (count / month_total)
+                seg_base = plot_bottom - below - seg_gap * non_zero_idx
+                is_top = non_zero_idx == len(non_zero) - 1
+                d_attr = bar_path(left, bar_width, seg_h, seg_base, rounded_top=is_top, radius=4.0)
+                below += seg_h
+                non_zero_idx += 1
+            else:
+                seg_h = 0.0
+                d_attr = bar_path(left, bar_width, 0.0, plot_bottom, rounded_top=False, radius=0.0)
             parts.append(
-                f'<rect x="{x:.2f}" y="{y:.2f}" width="{bar_width:.2f}" height="{bar_h:.2f}" rx="3" '
-                f'fill="{colors[key]}" data-month="{month:%Y-%m}" data-category="{key}" data-count="{count}" '
-                f'data-pct="{share}" data-partial="{str(partial).lower()}"><title>{title}</title></rect>'
-            )
-            parts.append(
-                f'<text x="{cx:.2f}" y="{y - 16:.2f}" text-anchor="middle" '
-                f'fill="{ink}" stroke="{bg}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" '
-                f'font-size="{value_font:g}" font-weight="600">{count:,}</text>'
-            )
-            parts.append(
-                f'<text x="{cx:.2f}" y="{y - 5:.2f}" text-anchor="middle" '
-                f'fill="{soft}" stroke="{bg}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" '
-                f'font-size="{pct_font:g}" font-weight="500">{share}%</text>'
+                f'<path d="{d_attr}" fill="{colors[key]}" data-month="{month:%Y-%m}" data-category="{key}" '
+                f'data-count="{count}" data-pct="{share}" data-partial="{str(partial).lower()}"><title>{title}</title></path>'
             )
 
-        parts.append(f'<text x="{group_center:.2f}" y="252" text-anchor="middle" fill="{ink}" font-size="11.5" font-weight="600">{month_name}</text>')
-        parts.append(f'<text x="{group_center:.2f}" y="267" text-anchor="middle" fill="{soft}" font-size="10">{month_total:,} total</text>')
+        # Monthly total centered cleanly above stacked bar
+        top_y = plot_bottom - full_h
+        parts.append(
+            f'<text x="{cx:.2f}" y="{top_y - 7:.2f}" text-anchor="middle" '
+            f'fill="{ink}" stroke="{bg}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" '
+            f'font-size="11.5" font-weight="600">{month_total:,}</text>'
+        )
+
+        # Month label + color-coded percentage split underneath
+        parts.append(f'<text x="{cx:.2f}" y="259" text-anchor="middle" fill="{ink}" font-size="11.5" font-weight="600">{month_name}</text>')
+        parts.append(
+            f'<text x="{cx:.2f}" y="275" text-anchor="middle" font-size="{pct_font:g}" font-weight="600">'
+            f'<tspan fill="{colors["feature"]}">{shares[0]}%</tspan>'
+            f'<tspan fill="{soft}" font-weight="400"> · </tspan>'
+            f'<tspan fill="{colors["enhancement"]}">{shares[1]}%</tspan>'
+            f'<tspan fill="{soft}" font-weight="400"> · </tspan>'
+            f'<tspan fill="{colors["bugfix"]}">{shares[2]}%</tspan>'
+            f'</text>'
+        )
+
+    # Crisp baseline across plot
+    parts.append(
+        f'<line x1="{plot_left}" y1="{plot_bottom - 0.5:.2f}" x2="{plot_right}" y2="{plot_bottom - 0.5:.2f}" '
+        f'stroke="{baseline}" stroke-width="1" shape-rendering="crispEdges"/>'
+    )
+
+    # Bottom legend with total counts & overall shares (ScrubBarChart legend style)
+    legend_x = 0
+    legend_y = 307
+    for s_idx, (key, label) in enumerate(SERIES):
+        val_str = f'{grand_counts[key]:,}'
+        pct_str = f'({grand_shares[s_idx]}%)'
+        parts.append(f'<rect x="{legend_x}" y="{legend_y - 9}" width="10" height="10" rx="2" fill="{colors[key]}"/>')
+        parts.append(
+            f'<text x="{legend_x + 15}" y="{legend_y}" fill="{soft}" font-size="11.5" font-weight="500">'
+            f'{label}<tspan dx="5" fill="{ink}" font-weight="600">{val_str}</tspan>'
+            f'<tspan dx="4" fill="{soft}" font-weight="400">{pct_str}</tspan></text>'
+        )
+        approx_w = 15 + len(label) * 6.5 + 5 + len(val_str) * 6.8 + 4 + len(pct_str) * 6.0 + 22
+        legend_x += round(approx_w)
 
     parts.extend([
-        '<text x="0" y="292">* Partial month within the displayed period.</text>',
-        f'<text x="0" y="310">Updated {escape(updated)} · Bogotá time</text>',
+        f'<text x="0" y="331" fill="{soft}" font-size="10.5">* Partial month (hatched) · Dashed line = monthly average · Updated {escape(updated)} · Bogotá time</text>',
         '</g></svg>',
     ])
     return '\n'.join(parts) + '\n'

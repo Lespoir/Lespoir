@@ -204,38 +204,36 @@ class ChartTests(unittest.TestCase):
         for dark in (False, True):
             svg = render_svg(counts, 'Dec 23, 2026 13:45', dark=dark, monthly_categories=monthly_categories)
             root = ET.fromstring(svg)
-            bars = root.findall('.//{http://www.w3.org/2000/svg}rect[@data-category]')
-            self.assertEqual(len(bars), 5 * 3)
+            segments = root.findall('.//{http://www.w3.org/2000/svg}path[@data-category]')
+            self.assertEqual(len(segments), 5 * 3)
             by_month = {}
-            for bar in bars:
-                ym = bar.get('data-month')
-                cat = bar.get('data-category')
-                by_month.setdefault(ym, {})[cat] = int(bar.get('data-count'))
-                self.assertLessEqual(float(bar.get('x')) + float(bar.get('width')), 756)
-                self.assertGreaterEqual(float(bar.get('y')), 86)
-                self.assertGreaterEqual(float(bar.get('height')), 0)
+            for seg in segments:
+                ym = seg.get('data-month')
+                cat = seg.get('data-category')
+                by_month.setdefault(ym, {})[cat] = int(seg.get('data-count'))
+                self.assertTrue(seg.get('d', '').startswith('M'))
             self.assertEqual(by_month, monthly_categories)
             bg_rect = root.find('{http://www.w3.org/2000/svg}rect')
             self.assertIsNone(bg_rect.get('stroke'))
             for ym in monthly_categories:
-                pcts = [int(bar.get('data-pct')) for bar in bars if bar.get('data-month') == ym]
+                pcts = [int(seg.get('data-pct')) for seg in segments if seg.get('data-month') == ym]
                 self.assertEqual(sum(pcts), 100)
-            self.assertEqual(bars[-1].get('data-partial'), 'true')
-            self.assertEqual(bars[0].get('data-partial'), 'false')
-            self.assertIn('Monthly PRs by type', svg)
+            self.assertEqual(segments[-1].get('data-partial'), 'true')
+            self.assertEqual(segments[0].get('data-partial'), 'false')
+            self.assertIn('Monthly merged PRs', svg)
             self.assertIn('Features', svg)
             self.assertIn('Enhancements', svg)
             self.assertIn('Bugfixes', svg)
+            self.assertIn('partial-col-stripe', svg)
 
     def test_empty_activity_keeps_month_labels_and_zero_baseline(self):
         counts = {d.isoformat(): 0 for d in window(date(2026, 12, 23))}
         monthly_categories = {f'2026-{m:02d}': {'feature': 0, 'enhancement': 0, 'bugfix': 0} for m in range(8, 13)}
         svg = render_svg(counts, 'Dec 23, 2026 13:45', monthly_categories=monthly_categories)
         root = ET.fromstring(svg)
-        bars = root.findall('.//{http://www.w3.org/2000/svg}rect[@data-category]')
-        self.assertEqual(len(bars), 15)
-        self.assertTrue(all(float(bar.get('height')) == 0 for bar in bars))
-        self.assertTrue(all(int(bar.get('data-pct')) == 0 for bar in bars))
+        segments = root.findall('.//{http://www.w3.org/2000/svg}path[@data-category]')
+        self.assertEqual(len(segments), 15)
+        self.assertTrue(all(int(seg.get('data-pct')) == 0 for seg in segments))
 
 
 if __name__ == '__main__':
