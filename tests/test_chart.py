@@ -225,6 +225,8 @@ class ChartTests(unittest.TestCase):
             self.assertIn('Enhancements', svg)
             self.assertIn('Bugfixes', svg)
             self.assertIn('partial-col-stripe', svg)
+            self.assertNotIn('stroke-dasharray', svg)
+            self.assertNotIn('avg ', svg)
 
     def test_empty_activity_keeps_month_labels_and_zero_baseline(self):
         counts = {d.isoformat(): 0 for d in window(date(2026, 12, 23))}

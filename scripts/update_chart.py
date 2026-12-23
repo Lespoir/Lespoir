@@ -421,7 +421,6 @@ def render_svg(counts, updated, dark=False, monthly_categories=None):
     }
     grand_total = sum(totals)
     grand_shares = pct_labels([grand_counts[key] for key, _ in SERIES])
-    average = grand_total / len(rows) if rows else 0
 
     max_total = max(totals) if totals else 0
     ceiling, ticks = scale_for(max_total * 1.15 if max_total > 0 else 10)
@@ -464,26 +463,12 @@ def render_svg(counts, updated, dark=False, monthly_categories=None):
                 f'fill="url(#partial-col-stripe)" data-partial-column="{month:%Y-%m}"/>'
             )
 
-    mean_y = plot_bottom - (average / ceiling) * plot_height if ceiling > 0 else plot_bottom
-
-    # Horizontal gridlines + right-side Y-axis gutter (skip tick overlapping avg label)
+    # Horizontal gridlines + right-side Y-axis gutter
     for value in ticks:
         y = plot_bottom - (value / ceiling) * plot_height
         if value > 0:
             parts.append(f'<line x1="{plot_left}" y1="{y:.2f}" x2="{plot_right}" y2="{y:.2f}" stroke="{grid}" stroke-width="1" shape-rendering="crispEdges"/>')
-        if average > 0 and abs(y - mean_y) < 13:
-            continue
         parts.append(f'<text x="{gutter_x}" y="{y + 3.5:.2f}" text-anchor="start" fill="{soft}" font-size="11">{value:,.0f}</text>')
-
-    # Dashed average line + bold right-gutter label
-    if average > 0:
-        parts.append(
-            f'<line x1="{plot_left}" y1="{mean_y:.2f}" x2="{plot_right}" y2="{mean_y:.2f}" '
-            f'stroke="{soft}" stroke-width="1" stroke-dasharray="3 3" shape-rendering="crispEdges"/>'
-        )
-        parts.append(
-            f'<text x="{gutter_x}" y="{mean_y + 3.5:.2f}" text-anchor="start" fill="{ink}" font-size="11" font-weight="600">avg {round(average):,}</text>'
-        )
 
     bar_width = min(46.0, step * 0.44)
     pct_font = 10.5 if n_months <= 6 else (9.5 if n_months <= 8 else 8.5)
@@ -569,7 +554,7 @@ def render_svg(counts, updated, dark=False, monthly_categories=None):
         legend_x += round(approx_w)
 
     parts.extend([
-        f'<text x="0" y="331" fill="{soft}" font-size="10.5">* Partial month (hatched) · Dashed line = monthly average · Updated {escape(updated)} · Bogotá time</text>',
+        f'<text x="0" y="331" fill="{soft}" font-size="10.5">* Partial month (hatched) · Updated {escape(updated)} · Bogotá time</text>',
         '</g></svg>',
     ])
     return '\n'.join(parts) + '\n'
