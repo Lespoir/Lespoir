@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="344" viewBox="0 0 760 344" role="img" aria-labelledby="title desc">
-<title id="title">Monthly merged pull requests by type · Aug 01, 2026 – Dec 30, 2026</title>
-<desc id="desc">PRs authored by Lespoir, stacked by merge month in America/Bogota across Features, Enhancements, and Bugfixes with counts and monthly shares. Aug 01, 2026 – Dec 30, 2026. Hatched column marks a partial month. Updated Dec 30, 2026 18:12.</desc>
+<title id="title">Monthly merged pull requests by type · Aug 01, 2026 – Dec 31, 2026</title>
+<desc id="desc">PRs authored by Lespoir, stacked by merge month in America/Bogota across Features, Enhancements, and Bugfixes with counts and monthly shares. Aug 01, 2026 – Dec 31, 2026. Hatched column marks a partial month. Updated Dec 31, 2026 13:52.</desc>
 <defs>
 <pattern id="partial-col-stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
 <rect width="6" height="6" fill="#21262d" fill-opacity="0.45"/>
@@ -9,9 +9,8 @@
 </defs>
 <rect width="760" height="344" fill="#0d1117"/>
 <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11" fill="#9198a1">
-<text x="0" y="14" fill="#9198a1" font-size="11.5" font-weight="500">Monthly merged PRs · Aug 01, 2026 – Dec 30, 2026</text>
-<text x="0" y="44" fill="#f0f6fc" font-size="25" font-weight="600" letter-spacing="-0.02em">3,906<tspan dx="7" fill="#9198a1" font-size="13" font-weight="400" letter-spacing="0">merged PRs</tspan></text>
-<rect x="553.60" y="68" width="138.40" height="172" fill="url(#partial-col-stripe)" data-partial-column="2026-12"/>
+<text x="0" y="14" fill="#9198a1" font-size="11.5" font-weight="500">Monthly merged PRs · Aug 01, 2026 – Dec 31, 2026</text>
+<text x="0" y="44" fill="#f0f6fc" font-size="25" font-weight="600" letter-spacing="-0.02em">4,014<tspan dx="7" fill="#9198a1" font-size="13" font-weight="400" letter-spacing="0">merged PRs</tspan></text>
 <text x="702" y="243.50" text-anchor="start" fill="#9198a1" font-size="11">0</text>
 <line x1="0" y1="182.67" x2="692" y2="182.67" stroke="#21262d" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="702" y="186.17" text-anchor="start" fill="#9198a1" font-size="11">1,000</text>
@@ -43,18 +42,18 @@
 <text x="484.40" y="188.85" text-anchor="middle" fill="#f0f6fc" stroke="#0d1117" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11.5" font-weight="600">770</text>
 <text x="484.40" y="259" text-anchor="middle" fill="#f0f6fc" font-size="11.5" font-weight="600">Nov</text>
 <text x="484.40" y="275" text-anchor="middle" font-size="10.5" font-weight="600"><tspan fill="#3987e5">44%</tspan><tspan fill="#9198a1" font-weight="400"> · </tspan><tspan fill="#9085e9">30%</tspan><tspan fill="#9198a1" font-weight="400"> · </tspan><tspan fill="#d95926">26%</tspan></text>
-<path d="M599.80 240.00V197.53H645.80V240.00Z" fill="#3987e5" data-month="2026-12" data-category="feature" data-count="768" data-pct="39" data-partial="true"><title>December 2026 · Features: 768 merged PRs (39%) (Dec 01–Dec 30; partial month)</title></path>
-<path d="M599.80 195.53V159.64H645.80V195.53Z" fill="#9085e9" data-month="2026-12" data-category="enhancement" data-count="649" data-pct="33" data-partial="true"><title>December 2026 · Enhancements: 649 merged PRs (33%) (Dec 01–Dec 30; partial month)</title></path>
-<path d="M599.80 157.64V131.17A4.00 4.00 0 0 1 603.80 127.17H641.80A4.00 4.00 0 0 1 645.80 131.17V157.64Z" fill="#d95926" data-month="2026-12" data-category="bugfix" data-count="551" data-pct="28" data-partial="true"><title>December 2026 · Bugfixes: 551 merged PRs (28%) (Dec 01–Dec 30; partial month)</title></path>
-<text x="622.80" y="120.17" text-anchor="middle" fill="#f0f6fc" stroke="#0d1117" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11.5" font-weight="600">1,968</text>
-<text x="622.80" y="259" text-anchor="middle" fill="#f0f6fc" font-size="11.5" font-weight="600">Dec*</text>
-<text x="622.80" y="275" text-anchor="middle" font-size="10.5" font-weight="600"><tspan fill="#3987e5">39%</tspan><tspan fill="#9198a1" font-weight="400"> · </tspan><tspan fill="#9085e9">33%</tspan><tspan fill="#9198a1" font-weight="400"> · </tspan><tspan fill="#d95926">28%</tspan></text>
+<path d="M599.80 240.00V195.45H645.80V240.00Z" fill="#3987e5" data-month="2026-12" data-category="feature" data-count="804" data-pct="39" data-partial="false"><title>December 2026 · Features: 804 merged PRs (39%)</title></path>
+<path d="M599.80 193.45V154.17H645.80V193.45Z" fill="#9085e9" data-month="2026-12" data-category="enhancement" data-count="709" data-pct="34" data-partial="false"><title>December 2026 · Enhancements: 709 merged PRs (34%)</title></path>
+<path d="M599.80 152.17V124.98A4.00 4.00 0 0 1 603.80 120.98H641.80A4.00 4.00 0 0 1 645.80 124.98V152.17Z" fill="#d95926" data-month="2026-12" data-category="bugfix" data-count="563" data-pct="27" data-partial="false"><title>December 2026 · Bugfixes: 563 merged PRs (27%)</title></path>
+<text x="622.80" y="113.98" text-anchor="middle" fill="#f0f6fc" stroke="#0d1117" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="11.5" font-weight="600">2,076</text>
+<text x="622.80" y="259" text-anchor="middle" fill="#f0f6fc" font-size="11.5" font-weight="600">Dec</text>
+<text x="622.80" y="275" text-anchor="middle" font-size="10.5" font-weight="600"><tspan fill="#3987e5">39%</tspan><tspan fill="#9198a1" font-weight="400"> · </tspan><tspan fill="#9085e9">34%</tspan><tspan fill="#9198a1" font-weight="400"> · </tspan><tspan fill="#d95926">27%</tspan></text>
 <line x1="0" y1="239.50" x2="692" y2="239.50" stroke="#3d444d" stroke-width="1" shape-rendering="crispEdges"/>
 <rect x="0" y="298" width="10" height="10" rx="2" fill="#3987e5"/>
-<text x="15" y="307" fill="#9198a1" font-size="11.5" font-weight="500">Features<tspan dx="5" fill="#f0f6fc" font-weight="600">1,544</tspan><tspan dx="4" fill="#9198a1" font-weight="400">(40%)</tspan></text>
+<text x="15" y="307" fill="#9198a1" font-size="11.5" font-weight="500">Features<tspan dx="5" fill="#f0f6fc" font-weight="600">1,580</tspan><tspan dx="4" fill="#9198a1" font-weight="400">(39%)</tspan></text>
 <rect x="162" y="298" width="10" height="10" rx="2" fill="#9085e9"/>
-<text x="177" y="307" fill="#9198a1" font-size="11.5" font-weight="500">Enhancements<tspan dx="5" fill="#f0f6fc" font-weight="600">1,228</tspan><tspan dx="4" fill="#9198a1" font-weight="400">(31%)</tspan></text>
+<text x="177" y="307" fill="#9198a1" font-size="11.5" font-weight="500">Enhancements<tspan dx="5" fill="#f0f6fc" font-weight="600">1,288</tspan><tspan dx="4" fill="#9198a1" font-weight="400">(32%)</tspan></text>
 <rect x="350" y="298" width="10" height="10" rx="2" fill="#d95926"/>
-<text x="365" y="307" fill="#9198a1" font-size="11.5" font-weight="500">Bugfixes<tspan dx="5" fill="#f0f6fc" font-weight="600">1,134</tspan><tspan dx="4" fill="#9198a1" font-weight="400">(29%)</tspan></text>
-<text x="0" y="331" fill="#9198a1" font-size="10.5">* Partial month (hatched) · Updated Dec 30, 2026 18:12 · Bogotá time</text>
+<text x="365" y="307" fill="#9198a1" font-size="11.5" font-weight="500">Bugfixes<tspan dx="5" fill="#f0f6fc" font-weight="600">1,146</tspan><tspan dx="4" fill="#9198a1" font-weight="400">(29%)</tspan></text>
+<text x="0" y="331" fill="#9198a1" font-size="10.5">* Partial month (hatched) · Updated Dec 31, 2026 13:52 · Bogotá time</text>
 </g></svg>
